@@ -4,7 +4,7 @@ A private-environment file format converter supporting image↔image and image�
 
 ## Features
 
-- Convert between JPEG, PNG, WebP, GIF, BMP, TIFF, and PDF
+- Convert between JPEG, PNG, WebP, GIF, BMP, TIFF, HEIC, and PDF
 - CLI for local use
 - LINE bot for on-the-go conversions via chat
 - Serverless deployment on Vercel
@@ -13,8 +13,8 @@ A private-environment file format converter supporting image↔image and image�
 
 | Input | Output |
 |-------|--------|
-| JPEG, PNG, WebP, GIF, BMP, TIFF | Any other image format + PDF |
-| PDF | JPEG, PNG, WebP, GIF, BMP, TIFF |
+| JPEG, PNG, WebP, GIF, BMP, TIFF, HEIC | Any other image format + PDF |
+| PDF | JPEG, PNG, WebP, GIF, BMP, TIFF, HEIC |
 
 ## Project Structure
 
@@ -118,6 +118,7 @@ https://<your-vercel-app>.vercel.app/webhook
 | Component | Library |
 |-----------|---------|
 | Image conversion | Pillow |
+| HEIC support | pillow-heif |
 | Image → PDF | img2pdf |
 | PDF → Image | PyMuPDF |
 | CLI | Click |

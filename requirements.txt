@@ -1,4 +1,5 @@
 Pillow
+pillow-heif
 img2pdf
 PyMuPDF
 click

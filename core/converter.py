@@ -3,15 +3,21 @@ from pathlib import Path
 import fitz  # PyMuPDF
 import img2pdf
 from PIL import Image
+from pillow_heif import register_heif_opener
+
+register_heif_opener()
 
 from core.formats import PDF_FORMAT, _normalize, validate_conversion
 
 
 def convert_image_to_image(src_path: str, output_format: str, dest_path: str) -> str:
     img = Image.open(src_path)
-    if output_format.lower() == "jpeg" and img.mode in ("RGBA", "P"):
+    fmt = output_format.lower()
+    if fmt in ("jpeg", "heic") and img.mode in ("RGBA", "P"):
         img = img.convert("RGB")
-    img.save(dest_path, format=output_format.upper())
+    # pillow-heif registers as "HEIF" internally; map heic → heif for Pillow's save handler
+    pillow_fmt = "HEIF" if fmt == "heic" else fmt.upper()
+    img.save(dest_path, format=pillow_fmt)
     return dest_path
 
 

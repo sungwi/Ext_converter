@@ -1,4 +1,4 @@
-IMAGE_FORMATS = ["jpeg", "png", "webp", "gif", "bmp", "tiff"]
+IMAGE_FORMATS = ["jpeg", "png", "webp", "gif", "bmp", "tiff", "heic"]
 PDF_FORMAT = "pdf"
 
 SUPPORTED_FORMATS: dict[str, list[str]] = {

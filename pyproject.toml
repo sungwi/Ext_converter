@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "extention-converter"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow",
+    "img2pdf",
+    "PyMuPDF",
+    "click",
+    "Flask",
+    "line-bot-sdk",
+    "python-dotenv",
+]
+
+[tool.setuptools.packages.find]
+include = ["core*", "interfaces*", "api*"]
+
+[project.scripts]
+extconv = "interfaces.cli:cli"

@@ -1,0 +1,7 @@
+Pillow
+img2pdf
+PyMuPDF
+click
+Flask
+line-bot-sdk
+python-dotenv
